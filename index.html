@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Grill & Gather — A Shared Table Menu</title>
+        <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+      
+      body {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        background-color: #1a1a1a;
+          color: #2c2c2c;
+          line-height: 1.6;
+        background-image: url('https://source.unsplash.com/1600x900/?dark-wood-table,rustic,texture');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+      }
+      
+      .page-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      
+      .menu-card {
+        background-color: rgba(255, 252, 245, 0.96);
+        border-radius: 4px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+      }
+      
+      header {
+        text-align: center;
+        padding: 60px 40px 40px;
+        border-bottom: 1px solid #d4c5a9;
+      }
+      
+      header h1 {
+        font-size: 3rem;
+        font-weight: normal;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #2c2c2c;
+          margin-bottom: 10px;
+      }
+      
+      header .subtitle {
+        font-size: 1.1rem;
+        font-style: italic;
+        color: #6b5b4f;
+          letter-spacing: 1px;
+      }
+      
+      .divider {
+        width: 80px;
+        height: 2px;
+        background-color: #b8a88a;
+          margin: 20px auto 0;
+      }
+      
+      .course-section {
+        padding: 50px 40px;
+        border-bottom: 1px solid #e8dfd1;
+      }
+      
+      .course-section:last-of-type {
+        border-bottom: none;
+      }
+      
+      .course-header {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+      
+      .course-label {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: #9b8b7a;
+          font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 600;
+      }
+      
+      .course-title {
+        font-size: 1.8rem;
+        font-weight: normal;
+        color: #2c2c2c;
+          letter-spacing: 1px;
+      }
+      
+      .dish-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      
+      .dish-card {
+        background: #fff;
+          border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease;
+      }
+      
+      .dish-card:hover {
+        transform: translateY(-3px);
+      }
+      
+      .dish-card .image-wrapper {
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        background-color: #e8dfd1;
+      }
+      
+      .dish-card .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      
+      .dish-card .dish-info {
+        padding: 20px 22px 24px;
+      }
+      
+      .dish-card h3 {
+        font-size: 1.25rem;
+        font-weight: normal;
+        color: #2c2c2c;
+          margin-bottom: 8px;
+        letter-spacing: 0.5px;
+      }
+      
+      .dish-card p {
+        font-size: 0.95rem;
+        color: #5a4f45;
+          line-height: 1.6;
+        margin-bottom: 0;
+      }
+      
+      .dish-card .note {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        font-style: italic;
+        color: #9b8b7a;
+          font-family: 'Helvetica Neue', Arial, sans-serif;
+      }
+      
+      .single-dish {
+        grid-column: 1 / -1;
+      }
+      
+      .single-dish .dish-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .single-dish .dish-card .image-wrapper {
+        height: 100%;
+        min-height: 200px;
+      }
+      
+      .single-dish .dish-card .dish-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 30px;
+      }
+      
+      .sauce-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 10px;
+      }
+      
+      .sauce-list li {
+        padding: 4px 0 4px 18px;
+        position: relative;
+        font-size: 0.95rem;
+        color: #5a4f45;
+      }
+      
+      .sauce-list li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: #b8a88a;
+      }
+      
+      .dessert-section {
+        background-color: #faf7f2;
+          padding: 50px 40px;
+        text-align: center;
+      }
+      
+      .dessert-section .course-header {
+        justify-content: center;
+      }
+      
+      .dessert-content {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      
+      .dessert-content .image-wrapper {
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+        border-radius: 4px;
+        margin-bottom: 25px;
+        background-color: #e8dfd1;
+      }
+      
+      .dessert-content .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      
+      .dessert-content h3 {
+        font-size: 1.4rem;
+        font-weight: normal;
+        margin-bottom: 10px;
+        color: #2c2c2c;
+      }
+      
+      .dessert-content p {
+        font-size: 1rem;
+        color: #5a4f45;
+      }
+      
+      footer {
+        text-align: center;
+        padding: 30px 40px;
+        font-size: 0.8rem;
+        color: #9b8b7a;
+          font-family: 'Helvetica Neue', Arial, sans-serif;
+        letter-spacing: 1px;
+        border-top: 1px solid #e8dfd1;
+      }
+      
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+          letter-spacing: 2px;
+        }
+        
+        .dish-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .single-dish .dish-card {
+          grid-template-columns: 1fr;
+        }
+        
+        .single-dish .dish-card .image-wrapper {
+          min-height: 200px;
+        }
+        
+        .course-section,
+        .dessert-section {
+          padding: 35px 20px;
+        }
+        
+        header {
+          padding: 40px 20px 30px;
+        }
+      }
+      </style>
+        </head>
+        <body>
+        
+        <div class="page-wrapper">
+        <div class="menu-card">
+        
+        <header>
+        <h1>Grill &amp; Gather</h1>
+        <p class="subtitle">A shared table menu for good company</p>
+        <div class="divider"></div>
+        </header>
+        
+        <!-- PROTEINS -->
+        <section class="course-section">
+        <div class="course-header">
+        <span class="course-label">From the Fire</span>
+        <h2 class="course-title">Proteins</h2>
+        </div>
+        <div class="dish-grid">
+        
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?grilled-chicken-breast,charred,herbs" alt="Grilled chicken breast">
+        </div>
+        <div class="dish-info">
+        <h3>Grilled Chicken Breast</h3>
+        <p>Sliced thick, seasoned simply, and finished over high heat. Served plain or with a bright herb marinade—easy to take as much or as little as you like.</p>
+        </div>
+        </div>
+        
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?grilled-fish,white-fish-fillet,lime" alt="Grilled fish steaks">
+        </div>
+        <div class="dish-info">
+        <h3>Grouper Steaks, Boned Out</h3>
+        <p>Thick-cut and grilled until just flaking. A squeeze of lime and a little olive oil is all it needs—sauce on the side for anyone who wants it.</p>
+        </div>
+        </div>
+        
+        </div>
+        </section>
+        
+        <!-- VEGETARIAN CENTERPIECE -->
+        <section class="course-section">
+        <div class="course-header">
+        <span class="course-label">A Plate of Its Own</span>
+        <h2 class="course-title">Grilled Eggplant &amp; Halloumi Rollatini</h2>
+        </div>
+        <div class="dish-grid">
+        <div class="single-dish">
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?eggplant-rollatini,halloumi,tomato-sauce" alt="Eggplant and halloumi rollatini">
+        </div>
+        <div class="dish-info">
+        <h3>Charred, Rolled, and Warmed in Tomato Sauce</h3>
+        <p>Slices of eggplant grilled until pliable, wrapped around grilled halloumi, and finished in a simple tomato sauce. It holds its own next to anything else on the table—and happens to be entirely meat-free.</p>
+        <span class="note">Vegetarian · Grill-friendly · Sauce included</span>
+        </div>
+        </div>
+        </div>
+        </div>
+        </section>
+        
+        <!-- POTATO CORNER -->
+        <section class="course-section">
+        <div class="course-header">
+        <span class="course-label">Two Treatments, One Ingredient</span>
+        <h2 class="course-title">The Potato Corner</h2>
+        </div>
+        <div class="dish-grid">
+        
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?potato-pancakes,crispy,boxty" alt="Boxty potato cakes">
+        </div>
+        <div class="dish-info">
+        <h3>Boxty Cakes</h3>
+        <p>Grated potato, crisp at the edges, soft in the middle. Small enough to pick up, good enough to go back for a second one.</p>
+        <span class="note">Texture</span>
+        </div>
+        </div>
+        
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?mashed-potatoes,kale,creamy" alt="Colcannon mashed potatoes">
+        </div>
+        <div class="dish-info">
+        <h3>Colcannon</h3>
+        <p>Buttery mashed potato with greens folded through. Rich, soft, and comforting—the kind of side that makes a plate feel complete.</p>
+        <span class="note">Depth</span>
+        </div>
+        </div>
+        
+        </div>
+        </section>
+        
+        <!-- PLANTAIN TWO WAYS -->
+        <section class="course-section">
+        <div class="course-header">
+        <span class="course-label">Two Treatments, One Ingredient</span>
+        <h2 class="course-title">Plantain, Two Ways</h2>
+        </div>
+        <div class="dish-grid">
+        
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?fried-plantain,sweet,caramelized" alt="Fried ripe plantain">
+        </div>
+        <div class="dish-info">
+        <h3>Ripe Plantain</h3>
+        <p>Fried until plump and sweet, with edges that caramelize in the pan. Soft, golden, and impossible to stop eating.</p>
+        <span class="note">Sweet &amp; plump</span>
+        </div>
+        </div>
+        
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?tostones,green-plantain,crispy" alt="Tostones green plantain">
+        </div>
+        <div class="dish-info">
+        <h3>Green Plantain, Twice-Fried</h3>
+        <p>Fried once, smashed flat, then fried again until crisp and salted. Savoury, crunchy, and made for dipping or stacking.</p>
+        <span class="note">Crisp &amp; savoury</span>
+        </div>
+        </div>
+        
+        </div>
+        </section>
+        
+        <!-- NEUTRALIZER -->
+        <section class="course-section">
+        <div class="course-header">
+        <span class="course-label">Bright &amp; Crunchy</span>
+        <h2 class="course-title">Citrus Quick-Pickle Slaw</h2>
+        </div>
+        <div class="dish-grid">
+        <div class="single-dish">
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?coleslaw,citrus,cabbage,carrot" alt="Citrus slaw">
+        </div>
+        <div class="dish-info">
+        <h3>Shaved Cabbage, Carrot &amp; Red Onion</h3>
+        <p>Dressed with lime and orange juice, a splash of vinegar, and a little salt. No mayo, no heaviness—just crunch and acid to cut through the richer dishes. Chili on the side for anyone who wants a kick.</p>
+        <span class="note">Fresh · Acidic · Holds well</span>
+        </div>
+        </div>
+        </div>
+        </div>
+        </section>
+        
+        <!-- SAUCES -->
+        <section class="course-section">
+        <div class="course-header">
+        <span class="course-label">On the Side</span>
+        <h2 class="course-title">Sauces</h2>
+        </div>
+        <div class="dish-grid">
+        <div class="single-dish">
+        <div class="dish-card">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?sauce-bowls,condiments,tomato-sauce" alt="Sauces on the side">
+        </div>
+        <div class="dish-info">
+        <h3>Take What You Like</h3>
+        <ul class="sauce-list">
+        <li>Simple tomato sauce — for the rollatini, the chicken, or the fish</li>
+        <li>Garlic-yogurt or lime aioli — cool and mild</li>
+        <li>Jerk mayo or mango-habanero — for anyone who wants heat</li>
+        </ul>
+        <span class="note">Heat and richness stay optional</span>
+        </div>
+        </div>
+        </div>
+        </div>
+        </section>
+        
+        <!-- DESSERT -->
+        <section class="dessert-section">
+        <div class="course-header">
+        <span class="course-label">After</span>
+        <h2 class="course-title">Dessert</h2>
+        </div>
+        <div class="dessert-content">
+        <div class="image-wrapper">
+        <img src="https://source.unsplash.com/800x600/?grilled-pineapple,ice-cream,tropical" alt="Grilled pineapple with ice cream">
+        </div>
+        <h3>Grilled Pineapple &amp; Vanilla Ice Cream</h3>
+        <p>Pineapple rings charred on the grill, served warm with a scoop of vanilla ice cream. One step, one scoop, and it feels like a proper finish.</p>
+        </div>
+        </section>
+        
+        <footer>
+        A menu for a shared table · Grill, fry, and serve
+      </footer>
+        
+        </div>
+        </div>
+        
+        </body>
+        </html>
